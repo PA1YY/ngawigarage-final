@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap");
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #faf8f3;
+  color: #1a1a1a;
+}
+
+.btn-primary {
+  @apply bg-ink text-cream px-6 py-3 rounded-full hover:bg-gold hover:text-ink transition-all duration-300 font-medium;
+}
+.btn-outline {
+  @apply border border-ink text-ink px-6 py-3 rounded-full hover:bg-ink hover:text-cream transition-all duration-300 font-medium;
+}
