@@ -20,7 +20,7 @@ export default function Checkout() {
     e.preventDefault();
     setLoading(true);
     try {
-      const res = await axios.post("http://localhost:5000/api/orders", {
+     const res = await axios.post("/api/orders", { 
         customer: form,
         items: items.map((i) => ({ productId: i.productId, name: i.name, price: i.price, qty: i.qty })),
         total, paymentMethod: payment,
