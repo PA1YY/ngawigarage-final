@@ -38,7 +38,7 @@ export default function Checkout() {
     }
     setLoading(true);
     try {
-      // URL DIUBAH MENJADI /api/orders
+      // Memanggil API dengan benar
       const res = await axios.post("/api/orders", {
         customer: form,
         items: items.map((i) => ({

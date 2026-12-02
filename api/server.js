@@ -2,7 +2,7 @@ const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 const midtransClient = require("midtrans-client");
-require("dotenv").config({ path: "../.env" }); // Membaca .env dari folder utama
+require("dotenv").config({ path: "../../.env" }); // Mundur 2 folder untuk baca .env
 
 const app = express();
 
@@ -38,7 +38,7 @@ const snap = new midtransClient.Snap({
 
 // --- API ROUTES ---
 
-// 1. Buat Pesanan Baru (Checkout)
+// Buat Pesanan Baru (Checkout)
 app.post("/api/orders", async (req, res) => {
   try {
     const { customer, items, total, paymentMethod } = req.body;
@@ -89,7 +89,7 @@ app.post("/api/orders", async (req, res) => {
   }
 });
 
-// 2. Ambil Semua Pesanan
+// Ambil Semua Pesanan
 app.get("/api/orders", async (req, res) => {
   try {
     const orders = await Order.find().sort({ createdAt: -1 });
@@ -99,9 +99,9 @@ app.get("/api/orders", async (req, res) => {
   }
 });
 
-// --- MENJALANKAN SERVER (Hanya untuk lokal) ---
-const PORT = process.env.PORT || 5000;
+// Untuk running di lokal (npm start)
 if (process.env.NODE_ENV !== 'production') {
+  const PORT = process.env.PORT || 5000;
   app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
 }
 
