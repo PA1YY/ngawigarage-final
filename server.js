@@ -2,7 +2,7 @@ const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 const midtransClient = require("midtrans-client");
-require("dotenv").config();
+require("dotenv").config({ path: "../.env" }); // Membaca .env dari folder utama
 
 const app = express();
 
@@ -11,23 +11,12 @@ app.use(cors());
 app.use(express.json());
 
 // --- KONEKSI DATABASE ---
-// Jika menggunakan MongoDB Atlas, pastikan IP Address 0.0.0.0/0 sudah diizinkan
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => console.log("✅ MongoDB Connected"))
   .catch((err) => console.log("❌ DB Error:", err.message));
 
 // --- MODELS ---
-const productSchema = new mongoose.Schema({
-  name: String,
-  description: String,
-  price: Number,
-  stock: Number,
-  image: String,
-  category: String,
-});
-const Product = mongoose.model("Product", productSchema);
-
 const orderSchema = new mongoose.Schema({
   orderId: String,
   customer: { name: String, phone: String, address: String },
@@ -49,17 +38,7 @@ const snap = new midtransClient.Snap({
 
 // --- API ROUTES ---
 
-// 1. Ambil Semua Produk (Opsional, untuk admin)
-app.get("/api/products", async (req, res) => {
-  try {
-    const products = await Product.find();
-    res.json(products);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
-// 2. Buat Pesanan Baru (Checkout)
+// 1. Buat Pesanan Baru (Checkout)
 app.post("/api/orders", async (req, res) => {
   try {
     const { customer, items, total, paymentMethod } = req.body;
@@ -91,9 +70,7 @@ app.post("/api/orders", async (req, res) => {
         phone: customer.phone,
       },
       enabled_payments:
-        paymentMethod === "OVO"
-          ? ["other_qris", "gopay"]
-          : ["bank_transfer"],
+        paymentMethod === "OVO" ? ["other_qris", "gopay"] : ["bank_transfer"],
     };
 
     const transaction = await snap.createTransaction(parameter);
@@ -112,7 +89,7 @@ app.post("/api/orders", async (req, res) => {
   }
 });
 
-// 3. Ambil Semua Pesanan (Opsional, untuk admin)
+// 2. Ambil Semua Pesanan
 app.get("/api/orders", async (req, res) => {
   try {
     const orders = await Order.find().sort({ createdAt: -1 });
@@ -122,13 +99,11 @@ app.get("/api/orders", async (req, res) => {
   }
 });
 
-// --- MENJALANKAN SERVER ---
+// --- MENJALANKAN SERVER (Hanya untuk lokal) ---
 const PORT = process.env.PORT || 5000;
-
-// Hanya jalankan app.listen() jika di laptop (bukan di Vercel)
 if (process.env.NODE_ENV !== 'production') {
   app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
 }
 
-// WAJIB UNTUK VERCEL: Export aplikasi Express-nya
+// WAJIB UNTUK VERCEL
 module.exports = app;
