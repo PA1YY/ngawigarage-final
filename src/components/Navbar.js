@@ -19,8 +19,15 @@ export default function Navbar() {
           Ngawi<span className="text-gold">Garage</span>
         </Link>
         <form onSubmit={handleSearch} className="flex-1 max-w-md hidden md:flex">
-          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Cari sparepart Vario 125..." className="w-full px-4 py-2 rounded-l-full text-ink outline-none text-sm" />
-          <button className="bg-gold text-ink px-5 rounded-r-full hover:bg-yellow-600 transition text-sm font-medium">Cari</button>
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Cari sparepart Vario 125..."
+            className="w-full px-4 py-2 rounded-l-full text-ink outline-none text-sm"
+          />
+          <button className="bg-gold text-ink px-5 rounded-r-full hover:bg-yellow-600 transition text-sm font-medium">
+            Cari
+          </button>
         </form>
         <nav className="flex items-center gap-6 text-sm">
           <Link to="/" className="hover:text-gold transition">Home</Link>
@@ -28,7 +35,9 @@ export default function Navbar() {
           <Link to="/cart" className="relative hover:text-gold transition">
             🛒
             {cartCount > 0 && (
-              <span className="absolute -top-2 -right-3 bg-gold text-ink text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">{cartCount}</span>
+              <span className="absolute -top-2 -right-3 bg-gold text-ink text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">
+                {cartCount}
+              </span>
             )}
           </Link>
         </nav>

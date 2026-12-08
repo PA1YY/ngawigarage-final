@@ -1,13 +1,10 @@
 {
   "version": 2,
   "rewrites": [
-    {
-      "source": "/api/orders",
-      "destination": "/api/orders/index.js"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/api/orders", "destination": "/api/orders/index.js" },
+    { "source": "/api/admin/orders", "destination": "/api/admin/orders/index.js" },
+    { "source": "/api/auth/register", "destination": "/api/auth/register/index.js" },
+    { "source": "/api/auth/login", "destination": "/api/auth/login/index.js" },
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import axios from "axios";
 import { useCart } from "../context/CartContext";
 
 export default function Checkout() {
@@ -30,39 +29,26 @@ export default function Checkout() {
     );
   }
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     if (!form.name || !form.phone || !form.address) {
       alert("Lengkapi data pengiriman terlebih dahulu!");
       return;
     }
     setLoading(true);
-    try {
-      // Memanggil API dengan benar
-      const res = await axios.post("/api/orders", {
+    
+    // Simulasi Checkout Sukses
+    setTimeout(() => {
+      const orderData = {
+        orderId: "NG-" + Date.now(),
         customer: form,
-        items: items.map((i) => ({
-          productId: i.productId,
-          name: i.name,
-          price: i.price,
-          qty: i.qty,
-        })),
+        items: items,
         total,
         paymentMethod: payment,
-      });
-
-      if (payment !== "COD") {
-        window.location.href = res.data.redirectUrl;
-        return;
-      }
-
+      };
       if (!directItem) clearCart();
-      navigate("/success", { state: { order: res.data.order } });
-    } catch (err) {
-      alert("Gagal memproses pesanan: " + (err.response?.data?.error || err.message));
-    } finally {
-      setLoading(false);
-    }
+      navigate("/success", { state: { order: orderData } });
+    }, 1000);
   };
 
   return (
@@ -74,60 +60,19 @@ export default function Checkout() {
           <div className="bg-white rounded-2xl p-6 shadow-sm">
             <h2 className="font-display text-xl mb-4">Data Pengiriman</h2>
             <div className="space-y-3">
-              <input
-                type="text"
-                placeholder="Nama Lengkap"
-                value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
-                required
-                className="w-full border border-gray-300 px-4 py-3 rounded-xl outline-none focus:border-gold"
-              />
-              <input
-                type="tel"
-                placeholder="No. WhatsApp"
-                value={form.phone}
-                onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                required
-                className="w-full border border-gray-300 px-4 py-3 rounded-xl outline-none focus:border-gold"
-              />
-              <textarea
-                placeholder="Alamat Lengkap"
-                value={form.address}
-                onChange={(e) => setForm({ ...form, address: e.target.value })}
-                required
-                rows={4}
-                className="w-full border border-gray-300 px-4 py-3 rounded-xl outline-none focus:border-gold"
-              />
+              <input type="text" placeholder="Nama Lengkap" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required className="w-full border border-gray-300 px-4 py-3 rounded-xl outline-none focus:border-gold" />
+              <input type="tel" placeholder="No. WhatsApp" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} required className="w-full border border-gray-300 px-4 py-3 rounded-xl outline-none focus:border-gold" />
+              <textarea placeholder="Alamat Lengkap" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} required rows={4} className="w-full border border-gray-300 px-4 py-3 rounded-xl outline-none focus:border-gold" />
             </div>
           </div>
 
           <div className="bg-white rounded-2xl p-6 shadow-sm">
             <h2 className="font-display text-xl mb-4">Metode Pembayaran</h2>
             <div className="space-y-3">
-              {[
-                { id: "COD", label: "COD (Bayar di Tempat)" },
-                { id: "OVO", label: "OVO / E-Wallet" },
-                { id: "BANK", label: "Transfer Bank" },
-              ].map((opt) => (
-                <label
-                  key={opt.id}
-                  className={`flex items-start gap-3 p-4 border rounded-xl cursor-pointer transition ${
-                    payment === opt.id
-                      ? "border-gold bg-cream"
-                      : "border-gray-200 hover:border-gray-400"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="payment"
-                    value={opt.id}
-                    checked={payment === opt.id}
-                    onChange={() => setPayment(opt.id)}
-                    className="mt-1 accent-gold"
-                  />
-                  <div>
-                    <p className="font-medium">{opt.label}</p>
-                  </div>
+              {[{ id: "COD", label: "COD (Bayar di Tempat)" }, { id: "OVO", label: "OVO / E-Wallet" }, { id: "BANK", label: "Transfer Bank" }].map((opt) => (
+                <label key={opt.id} className={`flex items-start gap-3 p-4 border rounded-xl cursor-pointer transition ${payment === opt.id ? "border-gold bg-cream" : "border-gray-200 hover:border-gray-400"}`}>
+                  <input type="radio" name="payment" value={opt.id} checked={payment === opt.id} onChange={() => setPayment(opt.id)} className="mt-1 accent-gold" />
+                  <div><p className="font-medium">{opt.label}</p></div>
                 </label>
               ))}
             </div>
@@ -139,12 +84,8 @@ export default function Checkout() {
           <div className="space-y-3 mb-4 max-h-60 overflow-y-auto">
             {items.map((i) => (
               <div key={i.productId} className="flex justify-between text-sm">
-                <span className="flex-1 pr-2">
-                  {i.name} × {i.qty}
-                </span>
-                <span className="font-medium whitespace-nowrap">
-                  Rp {(i.price * i.qty).toLocaleString("id-ID")}
-                </span>
+                <span className="flex-1 pr-2">{i.name} × {i.qty}</span>
+                <span className="font-medium whitespace-nowrap">Rp {(i.price * i.qty).toLocaleString("id-ID")}</span>
               </div>
             ))}
           </div>
@@ -153,11 +94,7 @@ export default function Checkout() {
             <span>Total</span>
             <span className="text-gold">Rp {total.toLocaleString("id-ID")}</span>
           </div>
-          <button
-            type="submit"
-            disabled={loading}
-            className="btn-primary w-full disabled:opacity-50"
-          >
+          <button type="submit" disabled={loading} className="btn-primary w-full disabled:opacity-50">
             {loading ? "Memproses..." : "Buat Pesanan"}
           </button>
         </div>

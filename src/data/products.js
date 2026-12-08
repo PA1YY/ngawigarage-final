@@ -1,11 +1,10 @@
 export const dummyProducts = [
   {
     _id: "1",
-    name: "Mounting Knalpot Vario 125 (6cm)",
+    name: "Mounting Vario 125 (6cm)",
     description: "Mounting / braket knalpot custom panjang 6cm untuk Vario 125 KZR. Bahan tebal dan kuat, presisi.",
-    price: 35000,
+    price: 275000,
     stock: 15,
-    // Path: keluar dari folder 'data', masuk ke 'images'
     image: require("../images/mounting panjang 6cm.jpg"), 
     category: "Kaki-kaki",
   },
@@ -13,7 +12,7 @@ export const dummyProducts = [
     _id: "2",
     name: "Box Filter Standar Vario 125",
     description: "Box filter udara standar original Honda untuk Vario 125 KZR. Menjaga kebersihan mesin.",
-    price: 85000,
+    price: 100000,
     stock: 10,
     image: require("../images/box filter std.jpg"),
     category: "Body & Cover",

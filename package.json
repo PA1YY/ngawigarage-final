@@ -8,9 +8,12 @@
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^13.5.0",
     "axios": "^1.21.1",
+    "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "firebase": "^13.4.0",
+    "jsonwebtoken": "^9.0.3",
     "midtrans-client": "^1.4.3",
     "mongoose": "^9.13.1",
     "react": "^19.3.1",
@@ -19,10 +22,10 @@
     "react-scripts": "5.0.1",
     "web-vitals": "^2.1.4"
   },
-      "scripts": {
-    "start": "concurrently \"npm run server\" \"npm run client\"",
-    "client": "set PORT=3001 && react-scripts start",
-    "server": "node server.js",
+    "scripts": {
+    "start": "concurrently \"npm run backend\" \"npm run frontend\"",
+    "backend": "vercel dev --listen 5000",
+    "frontend": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
@@ -47,7 +50,7 @@
   },
   "devDependencies": {
     "autoprefixer": "^10.7.1",
-    "concurrently": "^10.0.7",
+    "concurrently": "^10.1.0",
     "postcss": "^8.5.34",
     "tailwindcss": "^3.4.19"
   }
